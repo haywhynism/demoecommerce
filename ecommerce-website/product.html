@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product — MONO.</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app"><main class="container" id="product-main"></main></div>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        MONO.mountShell("shop");
+        const id = new URLSearchParams(location.search).get("id") || "1",
+          p = MONO_PRODUCTS.find((x) => x.id === id) || MONO_PRODUCTS[0],
+          main = document.getElementById("product-main");
+        document.title = p.name + " — MONO.";
+        main.innerHTML = `<div class="detail-grid"><div class="detail-image"><img src="${p.image}" alt="${MONO.escapeHtml(p.name)}"></div><div class="detail-info"><span class="eyebrow">${p.category}</span><h1>${MONO.escapeHtml(p.name)}</h1><div class="detail-price">${MONO.money(p.price)}</div><p class="detail-description">${MONO.escapeHtml(p.description)} Crafted with considered materials and designed to become a lasting part of your wardrobe.</p><div class="quantity-row"><span><strong>Quantity</strong></span><div class="qty-control"><button id="detail-dec">−</button><span id="detail-qty">1</span><button id="detail-inc">+</button></div></div><button class="primary-btn" id="detail-add">Add to cart</button> <button class="outline-btn" onclick="toggleWishlist('${p.id}')">♡ Wishlist</button></div></div><section class="section"><div class="section-head"><div><span class="eyebrow">You may also like</span><h2>Related products</h2></div></div><div class="product-grid">${MONO_PRODUCTS.filter(
+          (x) => x.category === p.category && x.id !== p.id,
+        )
+          .concat(MONO_PRODUCTS.filter((x) => x.id !== p.id))
+          .slice(0, 4)
+          .map(
+            (r) =>
+              `<article class="product-card"><div class="product-image"><img src="${r.image}" alt="${MONO.escapeHtml(r.name)}"></div><div class="product-body"><span class="product-category">${r.category}</span><h3>${MONO.escapeHtml(r.name)}</h3><span class="product-price">${MONO.money(r.price)}</span><div class="product-actions"><button class="add-btn" onclick="addToCart('${r.id}')">Add</button><a class="view-btn" href="product.html?id=${r.id}">View</a></div></div></article>`,
+          )
+          .join("")}</div></section>`;
+        let qty = 1,
+          qtyEl = document.getElementById("detail-qty");
+        document.getElementById("detail-dec").onclick = () => {
+          qty = Math.max(1, qty - 1);
+          qtyEl.textContent = qty;
+        };
+        document.getElementById("detail-inc").onclick = () => {
+          qty++;
+          qtyEl.textContent = qty;
+        };
+        document.getElementById("detail-add").onclick = () =>
+          addToCart(p.id, qty);
+      });
+    </script>
+  </body>
+</html>

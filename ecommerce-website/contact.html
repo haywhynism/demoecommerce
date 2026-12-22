@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact — MONO.</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="container">
+        <header class="page-title">
+          <span class="eyebrow">Get in touch</span>
+          <h1>Contact us</h1>
+        </header>
+        <div class="contact-grid">
+          <aside class="contact-panel">
+            <h1>We’re here to help.</h1>
+            <p>
+              Questions about an order, sizing, or our collection? Send us a
+              message.
+            </p>
+            <a href="mailto:hello@mono-demo.com">hello@mono-demo.com</a
+            ><a href="tel:+15550142026">+1 (555) 014-2026</a>
+          </aside>
+          <form class="auth-card" id="contact-form">
+            <div class="field full">
+              <label>Name</label><input name="name" />
+            </div>
+            <div class="field full">
+              <label>Email</label><input name="email" type="email" />
+            </div>
+            <div class="field full">
+              <label>Message</label><textarea name="message"></textarea>
+            </div>
+            <div id="contact-status"></div>
+            <button class="primary-btn" type="submit">Send message</button>
+          </form>
+        </div>
+      </main>
+    </div>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        MONO.mountShell("contact");
+        const form = document.getElementById("contact-form");
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const d = new FormData(form);
+          if (!d.get("name") || !d.get("email") || !d.get("message")) {
+            document.getElementById("contact-status").className = "form-error";
+            document.getElementById("contact-status").textContent =
+              "Please complete every field.";
+          } else {
+            document.getElementById("contact-status").className =
+              "form-success";
+            document.getElementById("contact-status").textContent =
+              "Message sent! We’ll be in touch soon.";
+            form.reset();
+          }
+        };
+      });
+    </script>
+  </body>
+</html>

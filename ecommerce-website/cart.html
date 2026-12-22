@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cart — MONO.</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="container" id="cart-layout">
+        <header class="page-title">
+          <span class="eyebrow">Your selection</span>
+          <h1>Shopping cart</h1>
+        </header>
+        <div class="cart-layout">
+          <div id="cart-items"></div>
+          <aside class="summary">
+            <h2>Order summary</h2>
+            <div class="summary-row">
+              <span>Subtotal</span><strong id="subtotal">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span><strong>Free</strong>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span><strong id="total">$0.00</strong>
+            </div>
+            <a class="primary-btn" id="checkout-link" href="checkout.html"
+              >Proceed to checkout</a
+            ><a class="outline-btn" href="shop.html">Continue shopping</a>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>

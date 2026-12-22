@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Order History — MONO.</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="container">
+        <header class="page-title">
+          <span class="eyebrow">Your account</span>
+          <h1>Order history</h1>
+        </header>
+        <div id="orders-list"></div>
+      </main>
+    </div>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        MONO.mountShell("orders");
+        const u = MONO.currentUser(),
+          list = document.getElementById("orders-list");
+        if (!u) {
+          list.innerHTML = `<div class="empty-state"><h2>Sign in to view your orders</h2><a class="primary-btn" href="login.html">Sign in</a></div>`;
+          return;
+        }
+        const orders = MONO.store
+          .get("mono_orders", [])
+          .filter((o) => o.email === u.email);
+        if (!orders.length) {
+          list.innerHTML = `<div class="empty-state"><h2>No orders yet</h2><p class="muted">When you place an order, it will appear here.</p><a class="primary-btn" href="shop.html">Start shopping</a></div>`;
+          return;
+        }
+        list.innerHTML = orders
+          .map(
+            (o) =>
+              `<article class="order-card"><div class="order-head"><div><strong>${o.number}</strong><p class="muted">Placed ${new Date(o.date).toLocaleDateString()}</p></div><strong>${MONO.money(o.total)}</strong></div><div class="order-items">${o.items.map((i) => `${MONO.escapeHtml(i.name)} × ${i.quantity}`).join(" · ")}</div></article>`,
+          )
+          .join("");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout — MONO.</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="container" id="checkout-layout">
+        <header class="page-title">
+          <span class="eyebrow">Final step</span>
+          <h1>Checkout</h1>
+        </header>
+        <div class="checkout-layout">
+          <form class="checkout-box" id="checkout-form">
+            <h2>Delivery details</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label>Customer name</label
+                ><input name="name" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label>Email address</label
+                ><input name="email" type="email" autocomplete="email" />
+              </div>
+              <div class="field full">
+                <label>Phone number</label
+                ><input name="phone" type="tel" autocomplete="tel" />
+              </div>
+              <div class="field full">
+                <label>Delivery address</label
+                ><textarea
+                  name="address"
+                  autocomplete="street-address"
+                ></textarea>
+              </div>
+            </div>
+            <div id="checkout-status"></div>
+            <button class="primary-btn" type="submit">Place order</button>
+          </form>
+          <aside class="summary">
+            <h2>Order summary</h2>
+            <div id="checkout-summary"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>
